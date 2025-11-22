@@ -1,0 +1,35 @@
+services:
+  # 1. Backend Python
+  backend:
+    build: ./server
+    container_name: my_python_backend
+    restart: always
+    environment:
+      - DB_HOST=... # Nếu có database
+    networks:
+      - app-network
+
+  # 2. Frontend React (Nginx)
+  frontend:
+    build: ./client
+    container_name: my_react_frontend
+    restart: always
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  # 3. Cloudflare Tunnel (Để public web)
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: my_tunnel
+    restart: always
+    command: tunnel run
+    environment:
+      - TUNNEL_TOKEN=eyJhIjoiYTkwNGE3OTE0NWE2MTVlYmQzNGYwOGM5NzNjZDU2NGUiLCJ0IjoiYzczYzZmNzMtMTVhOC00MmRmLTgyMDgtZmNjZWVhZmRmYTMzIiwicyI6Ik5UQmpNMll4TW1FdE5USXdaQzAwWTJFMkxXRXpZamd0WkRSaE1tUmpZbU0xTlRreSJ9
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

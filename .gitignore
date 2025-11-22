@@ -1,0 +1,24 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Deep Learning / AI big files
+*.onnx
+*.h5
+*.pth
+*.pt
+*.tflite
+*.weights
+*.dll
+
+# Build / cache
+*.log
+
+# Node
+node_modules/
+
+# VSCode
+.vscode/

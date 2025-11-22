@@ -1,0 +1,9 @@
+{
+    "time_slots": [
+        {
+            "start_time": "12:00:00",
+            "end_time": "12:59:00",
+            "late_limit": 15
+        }
+    ]
+}
